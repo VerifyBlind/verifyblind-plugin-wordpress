@@ -40,8 +40,7 @@ final class WcSite {
 				return true;
 			}
 		}
-		// Core's sitemap handler uses `! empty( get_query_var( 'sitemap' ) )`.
-		if ( is_robots() || is_favicon() || ! empty( get_query_var( 'sitemap' ) ) ) {
+		if ( is_robots() || is_favicon() || self::is_core_sitemap() ) {
 			return true;
 		}
 		$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
@@ -49,6 +48,17 @@ final class WcSite {
 			return true;
 		}
 		return Gate::bypass( null );
+	}
+
+	/** Only a sitemap core will really print: with any other name core returns and the normal page is shown. */
+	private static function is_core_sitemap(): bool {
+		$name = get_query_var( 'sitemap' );
+		$name = is_string( $name ) ? sanitize_text_field( $name ) : '';
+		if ( '' === $name ) {
+			return false;
+		}
+		$server = wp_sitemaps_get_server();
+		return $server->sitemaps_enabled() && ( 'index' === $name || null !== $server->registry->get_provider( $name ) );
 	}
 
 	/**

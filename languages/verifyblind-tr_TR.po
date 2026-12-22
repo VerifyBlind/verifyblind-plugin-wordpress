@@ -696,14 +696,12 @@ msgstr "Denemek için"
 #: includes/Admin/Wizard.php:269
 msgid ""
 "Test mode (VerifyBlind → Settings) accepts the demo card of the VerifyBlind "
-"app. The demo card only works with a test partner account (ask "
-"support@verifyblind.com); with your regular partner account, verify with "
-"your own ID card. Turn test mode off on a live site."
+"app; while it is off, demo card results are rejected. The demo card works "
+"with every partner account. Turn test mode off on a live site."
 msgstr ""
 "Test modu (VerifyBlind → Ayarlar) VerifyBlind uygulamasındaki demo kartı "
-"kabul eder. Demo kart yalnızca test partner hesabıyla çalışır "
-"(support@verifyblind.com adresinden isteyin); normal partner hesabınızla "
-"kendi kimlik kartınızla doğrulayın. Canlı sitede test modunu kapatın."
+"kabul eder; kapalıyken demo kart sonuçları reddedilir. Demo kart her "
+"partner hesabıyla çalışır. Canlı sitede test modunu kapatın."
 
 #: includes/Admin/Wizard.php:273
 msgid "Finish"

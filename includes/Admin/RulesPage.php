@@ -128,6 +128,13 @@ final class RulesPage {
 				}
 			}
 			$coupons = get_posts( array( 'post_type' => 'shop_coupon', 'post_status' => 'publish', 'numberposts' => 200, 'orderby' => 'title', 'order' => 'ASC' ) );
+			// A chosen coupon stays listed when it is a draft, scheduled or past the first 200; otherwise saving drops it.
+			$listed = array_map( 'intval', wp_list_pluck( $coupons, 'ID' ) );
+			foreach ( $rule['targets']['post_ids'] as $pid ) {
+				if ( 'shop_coupon' === get_post_type( (int) $pid ) && ! in_array( (int) $pid, $listed, true ) ) {
+					$coupons[] = get_post( (int) $pid );
+				}
+			}
 			$terms   = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
 			$cats    = is_array( $terms ) ? $terms : array();
 		}

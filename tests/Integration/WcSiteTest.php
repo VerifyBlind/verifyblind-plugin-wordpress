@@ -46,6 +46,16 @@ final class WcSiteTest extends WcTestCase {
 		$this->assertNotNull( WcSite::blocking(), 'sitemap=0 is not exempt' );
 		set_query_var( 'sitemap', 'index' );
 		$this->assertNull( WcSite::blocking() );
+		set_query_var( 'sitemap', 'posts' );
+		$this->assertNull( WcSite::blocking() );
+		foreach ( array( 'x', array( 'index' ) ) as $value ) {
+			set_query_var( 'sitemap', $value );
+			$this->assertNotNull( WcSite::blocking(), 'a made-up sitemap name is not exempt' );
+		}
+		set_query_var( 'sitemap', 'index' );
+		add_filter( 'wp_sitemaps_enabled', '__return_false' );
+		$this->assertNotNull( WcSite::blocking(), 'core sitemaps are switched off' );
+		remove_filter( 'wp_sitemaps_enabled', '__return_false' );
 		set_query_var( 'sitemap', '' );
 
 		$saved            = get_option( 'wp_page_for_privacy_policy' );

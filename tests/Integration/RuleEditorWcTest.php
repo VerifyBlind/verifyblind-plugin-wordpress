@@ -148,6 +148,21 @@ final class RuleEditorWcTest extends WcTestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<option value="verify_each_order"\s+selected=/', $html );
 	}
 
+	public function test_editor_keeps_a_chosen_coupon_that_is_not_published(): void {
+		require_once ABSPATH . 'wp-admin/includes/template.php'; // submit_button() is admin-only
+		$id = $this->coupon()->get_id();
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
+		$rule = $this->rule( array( 'placement' => 'wc_coupon', 'targets' => array( 'post_ids' => array( $id ) ) ) );
+		wp_set_current_user( $this->make_user( 'administrator' ) );
+		$_GET['page']   = 'verifyblind';
+		$_GET['action'] = 'edit';
+		$_GET['rule']   = $rule['id'];
+		ob_start();
+		RulesPage::render();
+		$html = (string) ob_get_clean();
+		$this->assertMatchesRegularExpression( '/name="coupon_ids\[\]" value="' . $id . '"\s+checked/', $html );
+	}
+
 	public function test_product_box_keeps_the_other_settings_of_the_rule(): void {
 		$p    = $this->product();
 		$rule = $this->rule( array( 'placement' => 'wc_checkout', 'enabled' => false, 'age' => '21+', 'role' => 'customer', 'guest_mode' => 'require_account' ) );

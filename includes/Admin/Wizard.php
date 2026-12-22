@@ -266,7 +266,7 @@ final class Wizard {
 		<p><?php esc_html_e( 'A suggested paragraph for your privacy policy is in the WordPress privacy policy guide, under "VerifyBlind".', 'verifyblind' ); ?>
 			<a href="<?php echo esc_url( admin_url( 'options-privacy.php?tab=policyguide' ) ); ?>"><?php esc_html_e( 'Open the policy guide', 'verifyblind' ); ?></a></p>
 		<h3><?php esc_html_e( 'Trying it out', 'verifyblind' ); ?></h3>
-		<p><?php esc_html_e( 'Test mode (VerifyBlind → Settings) accepts the demo card of the VerifyBlind app. The demo card only works with a test partner account (ask support@verifyblind.com); with your regular partner account, verify with your own ID card. Turn test mode off on a live site.', 'verifyblind' ); ?></p>
+		<p><?php esc_html_e( 'Test mode (VerifyBlind → Settings) accepts the demo card of the VerifyBlind app; while it is off, demo card results are rejected. The demo card works with every partner account. Turn test mode off on a live site.', 'verifyblind' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="verifyblind_wizard_finish">
 			<?php wp_nonce_field( 'verifyblind_wizard_finish' ); ?>
