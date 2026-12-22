@@ -18,7 +18,7 @@ final class ReadmeTest extends TestCase {
 	}
 
 	private function plugin_version(): string {
-		$main = (string) file_get_contents( dirname( __DIR__, 2 ) . '/verifyblind.php' );
+		$main = str_replace( "\r\n", "\n", (string) file_get_contents( dirname( __DIR__, 2 ) . '/verifyblind.php' ) );
 		$this->assertSame( 1, preg_match( '/^ \* Version:\s+(\S+)$/m', $main, $h ) );
 		$this->assertSame( 1, preg_match( "/define\( 'VERIFYBLIND_VERSION', '([^']+)' \);/", $main, $c ) );
 		$this->assertSame( $h[1], $c[1], 'header and constant agree' );
@@ -26,10 +26,10 @@ final class ReadmeTest extends TestCase {
 	}
 
 	public function test_headers(): void {
-		$this->assertSame( '1.0.7', $this->plugin_version() );
+		$this->assertSame( '1.0.8', $this->plugin_version() );
 		$this->assertSame( $this->plugin_version(), $this->header( 'Stable tag' ) );
 		$this->assertSame( '6.0', $this->header( 'Requires at least' ) );
-		$this->assertSame( '7.1', $this->header( 'Tested up to' ) );
+		$this->assertSame( '7.2', $this->header( 'Tested up to' ) );
 		$this->assertSame( '7.4', $this->header( 'Requires PHP' ) );
 		$this->assertSame( 'GPLv2 or later', $this->header( 'License' ) );
 		$this->assertLessThanOrEqual( 5, count( array_map( 'trim', explode( ',', $this->header( 'Tags' ) ) ) ) );
@@ -41,7 +41,7 @@ final class ReadmeTest extends TestCase {
 	}
 
 	public function test_sections(): void {
-		foreach ( array( '== Description ==', '= External services =', '== Installation ==', '== Frequently Asked Questions ==', '== Screenshots ==', '== Changelog ==', '= 1.0.7 =', '= 1.0.6 =', '= 1.0.4 =', '= 1.0.3 =', '= 1.0.2 =', '= 1.0.1 =', '= 1.0.0 =' ) as $s ) {
+		foreach ( array( '== Description ==', '= External services =', '== Installation ==', '== Frequently Asked Questions ==', '== Screenshots ==', '== Changelog ==', '= 1.0.8 =', '= 1.0.7 =', '= 1.0.6 =', '= 1.0.4 =', '= 1.0.3 =', '= 1.0.2 =', '= 1.0.1 =', '= 1.0.0 =' ) as $s ) {
 			$this->assertStringContainsString( "\n" . $s . "\n", $this->readme, $s );
 		}
 	}

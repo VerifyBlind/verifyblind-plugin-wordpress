@@ -4,7 +4,7 @@ Tags: age verification, age gate, woocommerce, one account per person, privacy
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ This plugin connects your site to VerifyBlind (https://verifyblind.com), the ser
 
 From your site's server to the VerifyBlind API (https://api.verifyblind.com):
 
-* When a visitor presses "Verify with VerifyBlind": `POST /api/pop/generate` with your site's API key, a one-time public key created in the visitor's browser for this verification, the conditions the rule asks for (for example age 18+ and/or the one-person check), the widget version, the language the visitor's browser asks for (the Accept-Language header), and the plugin version (header `X-VerifyBlind-Client: wordpress/1.0.7`). No name, e-mail address or IP address of the visitor is sent.
+* When a visitor presses "Verify with VerifyBlind": `POST /api/pop/generate` with your site's API key, a one-time public key created in the visitor's browser for this verification, the conditions the rule asks for (for example age 18+ and/or the one-person check), the widget version, the language the visitor's browser asks for (the Accept-Language header), and the plugin version (header `X-VerifyBlind-Client: wordpress/1.0.8`). No name, e-mail address or IP address of the visitor is sent.
 * When you test the connection (setup wizard or Settings): the same call with VerifyBlind's own public key and an age 18+ condition. The session is never used and not billed.
 * When a verification result arrives: `GET /api/public/enclave-key` (VerifyBlind's public key, kept for about a minute) to check the result's signature on your server.
 * When VerifyBlind calls your revoke address: `GET /api/public/webhook-signing-key` (kept for an hour) to check that the call really comes from VerifyBlind.
@@ -118,6 +118,12 @@ Filters: `verifyblind_bypass_gate` (bool $bypass, WP_Post $post) opens a content
 
 == Changelog ==
 
+= 1.0.8 =
+* Shop entrance rule: only real sitemap addresses stay open without verification. A made-up sitemap name in the address no longer opens the page.
+* Rule editor: a chosen coupon that is a draft, scheduled or not in the list is kept when the rule is saved.
+* Setup wizard: corrected the explanation of the demo card.
+* Tested with WooCommerce 11.4.
+
 = 1.0.7 =
 * Uses version 1.0.4 of the VerifyBlind widget: the QR code tells visitors that verification takes about 18 seconds.
 
@@ -147,6 +153,9 @@ Filters: `verifyblind_bypass_gate` (bool $bypass, WP_Post $post) opens a content
 * First release: rules for sign-up, content lock (block and shortcode), comments, WooCommerce checkout, product pages, shop entrance, coupons and product reviews; age conditions and the one-person check; setup wizard; verified badge; verified members screen; privacy tools; revoke address; Turkish translation.
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+Closes a way around the shop entrance rule. Update recommended. No settings change.
 
 = 1.0.7 =
 The widget shows how long verification takes. No settings change.

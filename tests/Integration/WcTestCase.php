@@ -178,7 +178,19 @@ abstract class WcTestCase extends TestCase {
 		if ( $body ) {
 			$req->set_body( wp_json_encode( $body ) );
 		}
+		$this->start_store_request();
 		return rest_do_request( $req );
+	}
+
+	/**
+	 * WooCommerce 11.4+ refuses a checkout when the stored session differs from the one its request loaded. A real
+	 * site loads it once per request; this test process serves many requests, so each one starts from what is stored.
+	 */
+	private function start_store_request(): void {
+		$guard = '\Automattic\WooCommerce\StoreApi\Utilities\SessionConcurrencyGuard';
+		if ( class_exists( $guard ) && method_exists( WC()->session, 'get_session_data_from_storage' ) ) {
+			$guard::capture( WC()->session, (array) WC()->session->get_session_data_from_storage() );
+		}
 	}
 
 	protected function address(): array {
